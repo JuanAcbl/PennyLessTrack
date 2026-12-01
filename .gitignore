@@ -62,3 +62,6 @@ htmlcov/
 # ==========================================
 *.log
 logs/
+
+# Variables de entorno con secretos
+.env
