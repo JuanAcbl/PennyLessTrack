@@ -10,24 +10,25 @@ updates:
 
   # Frontend React con pnpm (package.json + pnpm-lock.yaml en frontend/).
   # Dependabot usa el ecosistema "npm" también para pnpm y detecta el lockfile.
-  - package-ecosystem: "npm"
-    directory: "/frontend"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 10
-    commit-message:
-      prefix: "deps(frontend)"
-    groups:
-      react:
-        patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-      minor-y-patch:
-        update-types:
-          - "minor"
-          - "patch"
+  # Desactivado hasta que exista frontend/: sin package.json la actualización falla.
+  # - package-ecosystem: "npm"
+  #   directory: "/frontend"
+  #   schedule:
+  #     interval: "weekly"
+  #   open-pull-requests-limit: 10
+  #   commit-message:
+  #     prefix: "deps(frontend)"
+  #   groups:
+  #     react:
+  #       patterns:
+  #         - "react"
+  #         - "react-dom"
+  #         - "@types/react"
+  #         - "@types/react-dom"
+  #     minor-y-patch:
+  #       update-types:
+  #         - "minor"
+  #         - "patch"
 
   # Backend Django (requirements.txt o pyproject.toml en backend/)
   - package-ecosystem: "pip"
@@ -52,9 +53,10 @@ updates:
           - "patch"
 
   # Imagen de PostgreSQL (docker-compose.yml en la raíz)
-  - package-ecosystem: "docker-compose"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    commit-message:
-      prefix: "deps(db)"
+  # Desactivado hasta que exista docker-compose.yml: sin él la actualización falla.
+  # - package-ecosystem: "docker-compose"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #   commit-message:
+  #     prefix: "deps(db)"
